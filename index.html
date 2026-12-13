@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0d12" />
+    <title>Field Lab — Magnetic Motion, Made Visible</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Field Lab home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>FIELD<span class="brand-light">LAB</span></span>
+        </a>
+        <div class="project-name"><span class="live-dot"></span> Untitled experiment <span class="saved">Saved just now</span></div>
+        <div class="top-actions">
+          <button class="icon-button" id="reset-camera" title="Reset camera" aria-label="Reset camera">⌖</button>
+          <button class="share-button" id="save-scene">Save scene <span>⌘S</span></button>
+          <button class="avatar" aria-label="Profile">K</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="side-heading"><span>WORKSPACE</span><button class="dots" aria-label="Workspace menu">···</button></div>
+          <button class="nav-item active"><span class="nav-icon">◈</span> Experiment <span class="nav-count">01</span></button>
+          <button class="nav-item"><span class="nav-icon">⌁</span> My projects</button>
+          <div class="side-divider"></div>
+          <div class="side-heading components-heading"><span>COMPONENTS</span><span class="component-total" id="component-count">06</span></div>
+          <p class="side-hint">Drag a part into the lab, or click to add. Select a payload to run a conceptual launcher demo.</p>
+          <div class="component-list" id="component-list"></div>
+          <div class="sidebar-bottom">
+            <div class="help-card"><span class="help-spark">✳</span><div><strong>New to Field Lab?</strong><small>Explore the getting started guide</small></div><span class="arrow">↗</span></div>
+            <div class="user-row"><div class="user-avatar">K</div><div><strong>kai's workspace</strong><small>Personal plan</small></div><span class="user-more">···</span></div>
+          </div>
+        </aside>
+
+        <section class="canvas-column">
+          <div class="canvas-toolbar">
+            <div class="breadcrumb"><span>EXPERIMENTS</span><span class="crumb-slash">/</span><strong>Untitled experiment</strong></div>
+            <div class="canvas-tools">
+              <button class="tool-button selected" id="select-tool" title="Select">↖ <span>Select</span></button>
+              <button class="tool-button" id="delete-selected" title="Delete selected part">⌫</button>
+              <span class="toolbar-separator"></span>
+              <button class="view-button" id="view-toggle">Perspective <span>⌄</span></button>
+            </div>
+          </div>
+          <div class="scene-wrap" id="scene-wrap">
+            <div id="scene"></div>
+            <div class="scene-label"><span class="label-dot"></span> SCENE 01 <span class="scene-label-divider">/</span> MAGNETIC RAIL</div>
+            <div class="axis-widget"><div class="axis-z">Z</div><div class="axis-y">Y</div><div class="axis-x">X</div><div class="axis-center"></div></div>
+            <div class="scene-controls"><span>⤢</span> DRAG TO ORBIT <i></i> SCROLL TO ZOOM</div>
+            <div class="toast" id="toast" role="status"></div>
+            <div class="empty-hint" id="empty-hint"><span>＋</span><strong>Your lab is ready</strong><small>Add components from the left to get started</small></div>
+          </div>
+          <div class="sim-bar">
+            <div class="sim-controls">
+              <button class="play-button" id="play-button" aria-label="Run simulation">▶</button>
+              <button class="step-button" id="step-button" title="Advance one step">▷|</button>
+              <span class="sim-divider"></span>
+              <button class="speed-button" id="speed-button">1× <span>⌄</span></button>
+              <span class="sim-status"><span class="status-dot"></span><span id="status-text">Ready to simulate</span></span>
+            </div>
+            <div class="time-display"><span>TIME</span><strong id="time-readout">00:00.00</strong></div>
+            <button class="sim-reset" id="reset-sim">↺ <span>Reset</span></button>
+          </div>
+        </section>
+
+        <aside class="inspector">
+          <div class="inspector-head"><div><span class="eyebrow">SIMULATION</span><h2>Live telemetry</h2></div><button class="dots" aria-label="Telemetry options">···</button></div>
+          <div class="telemetry-card">
+            <div class="metric-head"><span>OBJECT VELOCITY</span><span class="metric-icon">↗</span></div>
+            <div class="metric-value"><strong id="velocity-value">0.00</strong><span>m/s</span></div>
+            <div class="chart-wrap"><div class="chart-grid"></div><svg id="velocity-chart" viewBox="0 0 300 72" preserveAspectRatio="none" aria-label="Velocity history chart"><path class="chart-fill" d="M0,64 L0,62 L30,60 L60,63 L90,52 L120,57 L150,39 L180,46 L210,29 L240,34 L270,18 L300,21 L300,72 L0,72 Z"></path><path class="chart-line" d="M0,62 L30,60 L60,63 L90,52 L120,57 L150,39 L180,46 L210,29 L240,34 L270,18 L300,21"></path></svg></div>
+            <div class="chart-labels"><span>0s</span><span>5s</span><span>10s</span><span>15s</span></div>
+          </div>
+          <div class="metric-grid">
+            <div class="small-metric"><span>NET FORCE</span><strong id="force-value">0.0 <i>N</i></strong><div class="metric-track"><span id="force-track"></span></div></div>
+            <div class="small-metric"><span>FIELD STRENGTH</span><strong id="field-value">0.0 <i>mT</i></strong><div class="metric-track cyan"><span id="field-track"></span></div></div>
+          </div>
+          <div class="inspector-divider"></div>
+          <div class="selection-head"><span class="eyebrow">SELECTION</span><span class="selection-key">⌘ + click</span></div>
+          <div class="selection-card" id="selection-card">
+            <div class="selection-icon">◌</div><div><strong>Nothing selected</strong><small>Select a component in the scene</small></div>
+          </div>
+          <div class="property-panel hidden" id="property-panel"></div>
+          <div class="inspector-divider"></div>
+          <div class="log-head"><span class="eyebrow">EVENT LOG</span><button class="clear-log" id="clear-log">Clear</button></div>
+          <div class="event-log" id="event-log"></div>
+          <div class="safe-note"><span>ⓘ</span><p>Field Lab is an educational sandbox. Its simplified physics are for visualization, not real-world design or construction.</p></div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
